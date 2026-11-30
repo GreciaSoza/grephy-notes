@@ -1,0 +1,75 @@
+=====================================================================
+
+ IMÁGENES DE MARCA — Grephy Notes
+
+=====================================================================
+
+
+
+Copia aquí tus imágenes con EXACTAMENTE estos nombres.
+
+Puedes usar .jpg, .png o .webp: la página encuentra el formato sola.
+
+En cuanto copies el archivo y recargues la página, aparece.
+
+
+
+ Nombre del archivo        Dónde aparece                     Recomendado
+
+ ------------------------  --------------------------------  -------------------------
+
+ avatar-oficial.png        Misión y Contáctanos               PNG con fondo transparente
+
+ libreta-portada.webp      Portada (al lado de GREPHY NOTES)  ✅ ya está puesta (El diario de Grephy)
+
+ nosotros-1.webp           Acerca de nosotros (foto grande)   ✅ ya está puesta (tus libretas empacadas)
+
+ nosotros-2.webp           Acerca de nosotros (foto pequeña)  ✅ ya está puesta (foto holográfica)
+
+ servicio-separadores.webp Servicios: Separadores             ✅ ya está puesta
+
+ servicio-llaveros.webp    Servicios: Llaveros                ✅ ya está puesta
+
+ (Las tarjetas de Libretas y Calendarios usan imágenes de la galería:
+  diario-grephy-portada.webp y dandadan-calendario.webp)
+
+ fondo-floral.webp         Fondo de las secciones rosadas     ✅ ya está puesta
+
+ luna.svg                  Menú, pie de página y pestaña      SVG (o pídelo en PNG)
+
+
+
+---------------------------------------------------------------------
+
+ AVATAR OFICIAL — reglas
+
+---------------------------------------------------------------------
+
+ - Copia el archivo ORIGINAL, tal cual lo tienes.
+
+ - La página nunca lo recorta, deforma, ni le aplica filtros.
+
+ - Si tiene fondo, se mostrará con su fondo. Para que se integre
+
+   mejor con el rosa, lo ideal es PNG con fondo transparente.
+
+
+
+---------------------------------------------------------------------
+
+ CONSEJOS
+
+---------------------------------------------------------------------
+
+ - Nombres en minúsculas, sin espacios ni acentos.
+
+ - Desde Canva: Compartir > Descargar > PNG (o JPG para fotos).
+
+ - Fotos de más de 2 MB hacen la página lenta en el celular.
+
+   Puedes reducirlas gratis en squoosh.app antes de copiarlas.
+
+ - Mientras pruebas la página en tu computadora, cada recuadro
+
+   vacío muestra el nombre exacto del archivo que espera.
+

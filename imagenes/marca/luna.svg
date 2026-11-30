@@ -1,0 +1,6 @@
+<!-- Luna provisional de Grephy Notes. Reemplaza este archivo por tu símbolo oficial (mismo nombre: luna.svg). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 8 A24 24 0 1 0 54.16 41.23 A20 20 0 0 1 32 8 Z"
+        fill="#F2C94C" stroke="#1A1A1A" stroke-width="3.5"
+        stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

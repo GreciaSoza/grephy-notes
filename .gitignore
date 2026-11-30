@@ -1,0 +1,10 @@
+# Archivos internos (no forman parte de la página)
+.claude/
+
+# Originales de la libreta empresarial (no se publican)
+imagenes/disenos/Libreta PBP/
+
+# Archivos de sistema
+Thumbs.db
+desktop.ini
+.DS_Store

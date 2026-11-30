@@ -1,0 +1,49 @@
+=====================================================================
+ IMÁGENES DE LA GALERÍA — Grephy Notes
+=====================================================================
+
+Cada libreta tiene SU PROPIA CARPETA aquí dentro, siempre con la
+misma estructura:
+
+   imagenes/disenos/
+   ├── diario-grephy/
+   ├── sailor-moon/
+   ├── dan-da-dan/
+   │   ├── 01-portada.png
+   │   ├── 02-pagina-de-titulo.webp
+   │   ├── ...
+   │   └── 10-contraportada.png
+   └── libreta-empresarial/
+
+ REGLAS
+ ------
+ 1. Nombre de la carpeta: minúsculas, sin espacios ni acentos.
+    Ejemplo: libreta-gatitos
+
+ 2. Las páginas van NUMERADAS en el orden real de la libreta,
+    con dos cifras: 01, 02, 03...
+    - La 01 siempre es la PORTADA.
+    - La última siempre es la CONTRAPORTADA.
+    - Lo que va después del número es solo para ti:
+      01-portada.png, 05-hoja-rayada.png...
+    - Si una página se repite en la libreta, ponla una sola vez.
+
+ 3. Formatos: .png, .jpg o .webp.
+    Recomendado: 1600 px en el lado más largo, menos de 1 MB.
+
+ PARA AÑADIR UNA LIBRETA NUEVA
+ -----------------------------
+ 1. Crea su carpeta aquí con las páginas numeradas.
+ 2. Avísale a quien te ayuda con la página (o sigue la guía en
+    COMO-EDITAR.md, sección 5) para registrarla en
+    contenido/disenos.js.
+
+ LIBRETAS QUE YA ESTÁN EN LA GALERÍA
+ -----------------------------------
+   diario-grephy/   El diario de Grephy   (6 páginas)
+   sailor-moon/     Sailor Moon           (6 páginas)
+   dan-da-dan/      Dan Da Dan            (10 páginas)
+   libreta-empresarial/  Libreta empresarial  (10 páginas, con recuadros «Tu logo aquí»)
+
+ La carpeta "Libreta PBP" tiene los archivos originales (con el logo de
+ la empresa) tal como los entregaste. La página NO la usa y no se publica.

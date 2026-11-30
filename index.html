@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grephy Notes · Libretas personalizadas</title>
+  <meta name="description" content="Grephy Notes: libretas, calendarios, separadores y llaveros personalizados con diseños ilustrados. Pedidos individuales o por lotes.">
+  <link rel="icon" href="imagenes/marca/luna.svg" type="image/svg+xml">
+
+  <!-- Vista previa al compartir el enlace por WhatsApp, Instagram o Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Grephy Notes · Libretas personalizadas">
+  <meta property="og:description" content="Libretas, calendarios, separadores y llaveros personalizados con diseños ilustrados. Pide el tuyo por WhatsApp.">
+  <meta property="og:locale" content="es_NI">
+  <meta property="og:url" content="https://greciasoza.github.io/grephy-notes/">
+  <meta property="og:image" content="https://greciasoza.github.io/grephy-notes/imagenes/marca/vista-previa.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Grephy Notes, libretas personalizadas: logo y portada de El diario de Grephy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FBEAF0">
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@400;600;700&display=swap">
+
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ============================ MENÚ ============================ -->
+  <header class="menu" id="menu">
+    <div class="contenedor menu__barra">
+      <a class="menu__marca" href="#inicio">
+        <img src="imagenes/marca/luna.svg" alt="" width="26" height="26">
+        Grephy Notes
+      </a>
+
+      <button class="menu__boton" type="button" aria-expanded="false" aria-controls="menu-enlaces" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="menu__enlaces" id="menu-enlaces" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#mision">Misión</a>
+        <a href="#disenos">Diseños</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================== PORTADA =========================== -->
+    <section class="seccion fondo-floral portada" id="inicio">
+      <div class="contenedor portada__rejilla">
+        <div class="portada__texto">
+          <h1 class="titulo-marca">Grephy Notes</h1>
+          <p class="subtitulo-marca">Libretas personalizadas</p>
+          <a class="boton boton-principal" href="#nosotros">Conócenos</a>
+        </div>
+
+        <!-- Libreta de portada: al tocarla se abre en 3D (libreta.html) -->
+        <a class="portada__enlace" href="libreta.html?diseno=diario-grephy" aria-label="Explorar en 3D la libreta El diario de Grephy">
+          <div class="marco-imagen sin-recorte portada__imagen" style="--proporcion: 1545/2000" data-pendiente="Libreta de portada pendiente">
+            <img src="imagenes/marca/libreta-portada.webp" alt="Portada de la libreta El diario de Grephy, con el personaje de Grephy entre corazones rosados">
+          </div>
+          <span class="portada__pista">✦ Tócala para hojearla en 3D</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ====================== ACERCA DE NOSOTROS ====================== -->
+    <section class="seccion fondo-floral" id="nosotros">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">Acerca de nosotros</h2>
+
+        <div class="nosotros__rejilla">
+          <div class="marco-imagen nosotros__foto-grande" style="--proporcion: 673/891" data-pendiente="Foto de tus libretas pendiente">
+            <img src="imagenes/marca/nosotros-1.webp" alt="Cinco libretas de espiral de Grephy Notes con portadas ilustradas, empacadas y listas para entregar sobre una mesa de corte">
+          </div>
+
+          <div class="nosotros__lateral">
+            <div class="marco-imagen" style="--proporcion: 916/696" data-pendiente="Foto de libreta pendiente">
+              <img src="imagenes/marca/nosotros-2.webp" alt="Libretas Grephy Notes con portadas holográficas que brillan con la luz">
+            </div>
+            <p class="texto-destacado">
+              Nuestra pasión por crear cuadernos personalizados únicos nace del amor
+              por la escritura y el arte. Cada cuaderno está diseñado para inspirar
+              la creatividad y celebrar la individualidad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= NUESTRA MISIÓN ========================= -->
+    <section class="seccion fondo-floral" id="mision">
+      <div class="contenedor mision__rejilla">
+        <!-- Avatar oficial: se muestra tal cual, sin recortes ni filtros.
+             El arco rosado es solo un fondo detrás de él. -->
+        <div class="mision__retrato">
+          <div class="marco-imagen sin-recorte mision__avatar" style="--proporcion: 1/1" data-pendiente="Avatar oficial pendiente">
+            <img src="imagenes/marca/avatar-oficial.webp" alt="Avatar oficial de Grephy Notes">
+          </div>
+        </div>
+
+        <!-- Globo de diálogo: Grephy cuenta la misión -->
+        <div class="globo">
+          <span class="antetitulo">Nuestra</span>
+          <h2 class="titulo-neon">Misión</h2>
+          <p class="mision__texto">
+            Queremos inspirar la creatividad y la individualidad a través de libretas,
+            calendarios, separadores y llaveros personalizados que llenan de alegría y
+            estilo tu día a día, hechos a mano con pasión y cuidado.
+          </p>
+          <ul class="mision__valores">
+            <li>✦ Hecho a mano</li>
+            <li>✦ Diseños ilustrados</li>
+            <li>✦ Con amor y detalle</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= GALERÍA DE DISEÑOS ======================= -->
+    <section class="seccion fondo-galeria" id="disenos">
+      <div class="contenedor">
+        <h2 class="titulo-seccion centrado">Nuestros diseños</h2>
+        <p class="centrado introduccion">
+          Toca un diseño para verlo en grande y pedirlo por WhatsApp.
+        </p>
+
+        <!-- Los filtros y los diseños se generan solos desde contenido/disenos.js -->
+        <div class="galeria__controles">
+          <div class="galeria__filtros" id="galeria-filtros" role="group" aria-label="Filtrar por colección"></div>
+
+          <div class="galeria__vistas" role="group" aria-label="Forma de ver la galería">
+            <button type="button" class="vista-boton activo" data-vista="mosaico" aria-pressed="true">Mosaico</button>
+            <button type="button" class="vista-boton" data-vista="colecciones" aria-pressed="false">Por colección</button>
+          </div>
+        </div>
+
+        <div id="galeria" aria-live="polite">
+          <p class="centrado">Cargando diseños…</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ventana de detalle de un diseño (se llena sola al tocar un diseño) -->
+    <dialog class="detalle" id="detalle" aria-labelledby="detalle-titulo">
+      <button type="button" class="detalle__cerrar" data-cerrar aria-label="Cerrar">×</button>
+
+      <div class="detalle__contenido">
+        <div class="detalle__fotos">
+          <div class="detalle__principal marco-imagen sin-recorte" id="detalle-principal"></div>
+          <div class="detalle__miniaturas" id="detalle-miniaturas"></div>
+        </div>
+
+        <div class="detalle__info">
+          <p class="detalle__coleccion" id="detalle-coleccion"></p>
+          <h3 class="detalle__titulo" id="detalle-titulo"></h3>
+          <p class="detalle__anio" id="detalle-anio"></p>
+          <p id="detalle-descripcion"></p>
+          <div class="detalle__etiquetas" id="detalle-etiquetas"></div>
+          <a class="boton boton-principal detalle__explorar" id="detalle-explorar" href="#" hidden>Explorar la libreta en 3D</a>
+          <a class="boton boton-whatsapp detalle__pedir" id="detalle-pedir" href="#" target="_blank" rel="noopener">Lo quiero, pedir por WhatsApp</a>
+        </div>
+      </div>
+
+      <button type="button" class="detalle__flecha detalle__flecha--anterior" data-mover="-1" aria-label="Diseño anterior">‹</button>
+      <button type="button" class="detalle__flecha detalle__flecha--siguiente" data-mover="1" aria-label="Diseño siguiente">›</button>
+    </dialog>
+
+    <!-- ======================= NUESTROS SERVICIOS ======================= -->
+    <section class="seccion fondo-floral" id="servicios">
+      <div class="contenedor">
+        <h2 class="titulo-seccion centrado">Nuestros servicios</h2>
+
+        <!-- Cada tarjeta: imagen (se ve completa), título, texto y botón de WhatsApp.
+             Para cambiar una imagen, reemplaza el archivo con el mismo nombre. -->
+        <div class="servicios">
+          <article class="servicio">
+            <div class="marco-imagen" style="--proporcion: 1/1" data-pendiente="Foto de libretas pendiente">
+              <img src="imagenes/disenos/diario-grephy/01-portada.webp" alt="Libreta personalizada El diario de Grephy">
+            </div>
+            <h3>Libretas personalizadas</h3>
+            <p>Tu diseño favorito en una libreta única, con portada ilustrada y hojas a tu gusto.</p>
+            <a class="boton boton-whatsapp" href="#" data-whatsapp="Hola, me interesa una libreta personalizada">Pedir por WhatsApp</a>
+          </article>
+
+          <article class="servicio">
+            <div class="marco-imagen" style="--proporcion: 1/1" data-pendiente="Foto de libretas empresariales pendiente">
+              <img src="imagenes/disenos/libreta-empresarial/01-portada.png" alt="Portada de una libreta empresarial con un recuadro para el logo de tu empresa">
+            </div>
+            <h3>Libretas empresariales</h3>
+            <p>Libretas con el logo y los colores de tu marca, ideales para tu equipo, clientes o eventos.</p>
+            <a class="boton boton-whatsapp" href="#" data-whatsapp="Hola, me interesan las libretas empresariales">Pedir por WhatsApp</a>
+          </article>
+
+          <article class="servicio">
+            <div class="marco-imagen" style="--proporcion: 1/1" data-pendiente="Foto de calendarios pendiente">
+              <img src="imagenes/disenos/dan-da-dan/04-calendario.webp" alt="Calendario ilustrado con los doce meses en colores pastel">
+            </div>
+            <h3>Calendarios</h3>
+            <p>Calendarios ilustrados para tener tu arte favorito presente todo el año.</p>
+            <a class="boton boton-whatsapp" href="#" data-whatsapp="Hola, me interesan los calendarios">Pedir por WhatsApp</a>
+          </article>
+
+          <article class="servicio">
+            <div class="marco-imagen" style="--proporcion: 1/1" data-pendiente="Foto de separadores pendiente">
+              <img src="imagenes/marca/servicio-separadores.webp" alt="Separadores ilustrados con brillo holográfico y cordones de colores">
+            </div>
+            <h3>Separadores</h3>
+            <p>Separadores con brillo holográfico para acompañar cada una de tus lecturas.</p>
+            <a class="boton boton-whatsapp" href="#" data-whatsapp="Hola, me interesan los separadores">Pedir por WhatsApp</a>
+          </article>
+
+          <article class="servicio">
+            <div class="marco-imagen" style="--proporcion: 1/1" data-pendiente="Foto de llaveros pendiente">
+              <img src="imagenes/marca/servicio-llaveros.webp" alt="Llavero acrílico redondo con foto y borla de colores, empacado y listo para entregar">
+            </div>
+            <h3>Llaveros personalizados</h3>
+            <p>Lleva a tu personaje favorito contigo a todas partes.</p>
+            <a class="boton boton-whatsapp" href="#" data-whatsapp="Hola, me interesan los llaveros personalizados">Pedir por WhatsApp</a>
+          </article>
+        </div>
+
+        <p class="servicios__nota">Hacemos pedidos individuales o por lotes para regalos, eventos, emprendimientos y empresas.</p>
+        <p class="servicios__pronto"><span>✦ Próximamente: photocards</span></p>
+      </div>
+    </section>
+
+    <!-- =========================== CONTÁCTANOS =========================== -->
+    <section class="seccion fondo-floral" id="contacto">
+      <div class="contenedor contacto__rejilla">
+        <div class="contacto__info">
+          <h2 class="titulo-seccion">Contáctanos</h2>
+
+          <ul class="contacto__lista">
+            <li>
+              <a href="#" data-enlace="email">
+                <span class="contacto__icono" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                </span>
+                Email
+              </a>
+            </li>
+            <li>
+              <a href="#" data-enlace="instagram" target="_blank" rel="noopener">
+                <span class="contacto__icono" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+                </span>
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a href="#" data-whatsapp="Hola, quisiera más información" target="_blank" rel="noopener">
+                <span class="contacto__icono" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+                </span>
+                WhatsApp
+              </a>
+            </li>
+          </ul>
+
+          <!-- Firma visual: avatar oficial en pequeño -->
+          <div class="marco-imagen sin-recorte contacto__avatar" style="--proporcion: 1/1" data-pendiente="Avatar">
+            <img src="imagenes/marca/avatar-oficial.webp" alt="">
+          </div>
+        </div>
+
+        <!-- El formulario arma el mensaje y lo envía por WhatsApp -->
+        <form class="formulario tarjeta" id="formulario-contacto" novalidate>
+          <h3>Escríbenos</h3>
+
+          <label for="f-nombre">Nombre completo</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+
+          <label for="f-contacto">Correo o WhatsApp</label>
+          <input id="f-contacto" name="contacto" type="text" required>
+
+          <label for="f-consulta">Consulta</label>
+          <textarea id="f-consulta" name="consulta" rows="5" required></textarea>
+
+          <p class="formulario__aviso" id="formulario-aviso" role="status" aria-live="polite"></p>
+
+          <div class="formulario__botones">
+            <button class="boton boton-secundario" type="reset">Cancelar</button>
+            <button class="boton boton-principal" type="submit">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================== PIE DE PÁGINA ======================== -->
+  <footer class="pie">
+    <div class="contenedor pie__contenido">
+      <img src="imagenes/marca/luna.svg" alt="" width="36" height="36">
+      <p class="pie__marca">Grephy Notes</p>
+      <p>Libretas personalizadas hechas con pasión y cuidado.</p>
+      <p class="pie__legal">© <span id="anio">2026</span> Grephy Notes. Todos los diseños son originales.</p>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="whatsapp-flotante" href="#" data-whatsapp="Hola, vengo de la página de Grephy Notes" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg>
+  </a>
+
+  <script src="contenido/config.js"></script>
+  <script src="contenido/disenos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

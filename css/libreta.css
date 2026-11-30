@@ -1,0 +1,651 @@
+/* =====================================================================
+   Grephy Notes — Visor 3D de la libreta (libreta.html)
+   ---------------------------------------------------------------------
+   Solo se animan "transform" y "opacity" para que todo vaya fluido.
+   Tus imágenes nunca se modifican: la luz y el brillo son capas
+   transparentes encima.
+   ===================================================================== */
+
+.pagina-libreta {
+  --crema:      #FBF4EF;
+  --papel:      #FFFDF9;
+  --papel-osc:  #E9DFD3;
+
+  /* Tamaño de la libreta: se adapta a la pantalla.
+     La proporción (--prop = ancho / alto) la toma js/libreta.js de
+     la portada de cada diseño. 0.675 = 1350 × 2000 px.              */
+  --ancho:  min(68vw, 40vh, 360px);
+  --prop:   0.675;
+  --alto:   calc(var(--ancho) / var(--prop));
+  --grosor: calc(var(--ancho) * 0.06);
+
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, #FFFFFF 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 120% 90% at 50% 110%, var(--rosa-niebla) 0%, rgba(251,234,240,0) 60%),
+    var(--crema);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- Barra superior ---------- */
+.libreta-barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 14px 20px;
+  font-family: var(--fuente-acento);
+  font-weight: 600;
+}
+.libreta-barra a { text-decoration: none; }
+.libreta-barra__marca {
+  display: inline-flex; align-items: center; gap: .5em;
+  font-family: var(--fuente-titulos); font-weight: 700; font-size: 1.15rem;
+  color: var(--frambuesa);
+}
+.libreta-barra__volver { color: var(--malva); font-size: .95rem; }
+
+/* ---------- Escenario ---------- */
+.libreta-pagina {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px 40px;
+}
+
+.escena {
+  position: relative;
+  width: 100%;
+  height: calc(var(--alto) * (var(--zoom, 1) + .18));
+  transition: height .7s cubic-bezier(.2, .7, .2, 1);
+  display: grid;
+  place-items: center;
+  perspective: 1400px;
+  perspective-origin: 50% 40%;
+  touch-action: pan-y;          /* deslizar en vertical sigue haciendo scroll */
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Flotación: sube y baja suavemente */
+.flotacion {
+  transform-style: preserve-3d;
+  animation: flotar 6s ease-in-out infinite;
+  will-change: transform;
+  /* Acercamiento a cámara al abrir */
+  scale: var(--zoom, 1);
+  transition: scale .7s cubic-bezier(.2, .7, .2, 1);
+}
+.escena.abierta .flotacion { animation-play-state: paused; }
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(calc(var(--alto) * -0.035)); }
+}
+
+/* Sombra en el piso: se encoge y aclara cuando la libreta sube */
+.sombra-piso {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--alto) * 0.02);
+  width: calc(var(--ancho) * 1.05 * var(--sombra-factor, 1));
+  height: calc(var(--ancho) * 0.16);
+  margin-left: calc(var(--ancho) * -0.525 * var(--sombra-factor, 1));
+  transition: width .7s cubic-bezier(.2, .7, .2, 1), margin-left .7s cubic-bezier(.2, .7, .2, 1);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(90, 30, 55, .32) 0%, rgba(90, 30, 55, .12) 45%, rgba(90, 30, 55, 0) 72%);
+  transform: translateX(var(--sombra-x, 0px));
+  pointer-events: none;
+}
+.sombra-piso { animation: sombra 6s ease-in-out infinite; will-change: transform, opacity; }
+@keyframes sombra {
+  0%, 100% { opacity: 1;   scale: 1; }
+  50%      { opacity: .7;  scale: .88; }
+}
+
+/* ---------- La libreta (caja 3D) ---------- */
+.libreta {
+  position: relative;
+  width: var(--ancho);
+  height: var(--alto);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 8deg)) rotateY(var(--ry, -28deg));
+  will-change: transform;
+}
+
+.cara {
+  position: absolute;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Portada y contraportada */
+.cara--frente,
+.cara--trasera {
+  inset: 0;
+  overflow: hidden;
+  border-radius: 3px 8px 8px 3px;
+  background: var(--papel);
+}
+.cara--frente  { transform: translateZ(calc(var(--grosor) / 2)); }
+.cara--trasera { transform: rotateY(180deg) translateZ(calc(var(--grosor) / 2)); border-radius: 8px 3px 3px 8px; }
+
+.cara--frente img,
+.cara--trasera img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Luz: oscurece un poco el lado que queda lejos de la luz */
+.cara__luz {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,0) 14%, rgba(0,0,0,0) 80%, rgba(0,0,0,.06) 100%);
+}
+/* Bisagra junto al lomo, como una tapa dura */
+.cara--frente .cara__luz::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 4.5%;
+  width: 2px;
+  background: linear-gradient(90deg, rgba(0,0,0,.10), rgba(255,255,255,.5));
+}
+
+/* Brillo: un reflejo muy tenue que recorre la portada al inclinarla */
+.cara__brillo {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  background: linear-gradient(115deg,
+      rgba(255,255,255,0) 38%,
+      rgba(255,255,255,.30) 47%,
+      rgba(255,255,255,.08) 52%,
+      rgba(255,255,255,0) 60%);
+  mix-blend-mode: soft-light;
+  transform: translateX(var(--brillo-x, 0%));
+  will-change: transform;
+}
+
+/* Cantos */
+.cara--lomo,
+.cara--hojas {
+  top: 0;
+  width: var(--grosor);
+  height: var(--alto);
+  left: calc(50% - var(--grosor) / 2);
+}
+.cara--lomo {
+  transform: rotateY(-90deg) translateZ(calc(var(--ancho) / 2));
+  background: linear-gradient(90deg, #EADCD0 0%, #FFFDF9 45%, #E2D2C4 100%);
+  border-radius: 4px;
+}
+.cara--hojas {
+  /* las hojas quedan un poco metidas respecto a las tapas */
+  top: 1.2%;
+  height: 97.6%;
+  transform: rotateY(90deg) translateZ(calc(var(--ancho) / 2 - 2px));
+  background:
+    linear-gradient(90deg, var(--papel-osc) 0 10%, transparent 10% 90%, var(--papel-osc) 90%),
+    repeating-linear-gradient(90deg, var(--papel) 0 1.5px, #EFE6DB 1.5px 2.5px);
+}
+.cara--arriba,
+.cara--abajo {
+  left: 0;
+  width: 98.5%;
+  height: var(--grosor);
+  top: calc(50% - var(--grosor) / 2);
+  background:
+    linear-gradient(0deg, var(--papel-osc) 0 10%, transparent 10% 90%, var(--papel-osc) 90%),
+    repeating-linear-gradient(0deg, var(--papel) 0 1.5px, #EFE6DB 1.5px 2.5px);
+}
+.cara--arriba { transform: rotateX(90deg)  translateZ(calc(var(--alto) / 2 - 2px)); }
+.cara--abajo  { transform: rotateX(-90deg) translateZ(calc(var(--alto) / 2 - 2px)); }
+
+/* ---------- Ficha debajo ---------- */
+.libreta-ficha { text-align: center; margin-top: 8px; }
+.libreta-ficha__coleccion {
+  margin: 0;
+  font-family: var(--fuente-acento);
+  font-size: .8rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--rosa-medio);
+}
+.libreta-ficha__titulo {
+  margin: .15em 0 .2em;
+  font-family: var(--fuente-titulos);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--frambuesa);
+  line-height: 1.15;
+}
+.libreta-ficha__pista {
+  margin: 0;
+  font-family: var(--fuente-acento);
+  font-size: .9rem;
+  color: var(--malva);
+  opacity: .75;
+}
+.libreta-ficha__aviso { color: var(--frambuesa); font-family: var(--fuente-acento); }
+
+.libreta { cursor: pointer; outline: none; }
+.libreta:focus-visible .cara--frente { outline: 3px solid var(--rosa-medio); outline-offset: 4px; }
+
+/* =====================================================================
+   LIBRO ABIERTO
+   ---------------------------------------------------------------------
+   Al abrir, la caja 3D se cambia por un libro hecho de "hojas".
+   Cada hoja tiene frente (página derecha) y dorso (página izquierda)
+   y gira sobre el lomo.
+   ===================================================================== */
+.libro {
+  --x: -0.5;                    /* desplazamiento para centrar lo visible */
+  --dur: .9s;                   /* duración del giro de hoja */
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(var(--ancho) * 2);
+  height: var(--alto);
+  margin-left: calc(var(--ancho) * -1);
+  perspective: calc(var(--ancho) * 6);
+  transform: translateX(calc(var(--x) * var(--ancho))) translateZ(calc(var(--grosor) / 2));
+  transition: transform .8s cubic-bezier(.45, .05, .25, 1);
+  visibility: hidden;
+  touch-action: pan-y;
+}
+.escena.mostrar-libro .libro    { visibility: visible; }
+.escena.mostrar-libro .libreta  { visibility: hidden; }
+.escena.doble.mostrar-libro .libro { cursor: grab; }
+.escena.doble.mostrar-libro .libro:active { cursor: grabbing; }
+.libro.sin-transicion,
+.libro.sin-transicion .hoja { transition: none !important; }
+
+/* Grosor de hojas bajo cada lado */
+.libro__pila {
+  position: absolute;
+  top: 0;
+  width: var(--ancho);
+  height: var(--alto);
+  background: var(--papel);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+}
+.libro__pila--izq {
+  left: 0;
+  border-radius: 6px 0 0 6px;
+  box-shadow: -1px 1px 0 #EFE6DB, -2px 2px 0 #FFFDF9, -3px 3px 0 #E9DFD3, -4px 4px 0 #FFFDF9, -5px 5px 0 #E2D6C8,
+              -12px 22px 34px rgba(90, 30, 55, .18);
+}
+.libro__pila--der {
+  left: 50%;
+  border-radius: 0 6px 6px 0;
+  box-shadow: 1px 1px 0 #EFE6DB, 2px 2px 0 #FFFDF9, 3px 3px 0 #E9DFD3, 4px 4px 0 #FFFDF9, 5px 5px 0 #E2D6C8,
+              12px 22px 34px rgba(90, 30, 55, .18);
+}
+.libro.hay-izq .libro__pila--izq,
+.libro.hay-der .libro__pila--der { opacity: 1; }
+
+/* Hoja */
+.hoja {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--ancho);
+  height: var(--alto);
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--dur) cubic-bezier(.45, .05, .25, 1);
+  will-change: transform;
+}
+.hoja.rapido      { --dur: .5s; }
+.hoja.arrastrando { transition: none; }
+
+.hoja__cara {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--papel);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow var(--dur);
+}
+.hoja__cara--frente { border-radius: 0 6px 6px 0; }
+.hoja__cara--dorso  { border-radius: 6px 0 0 6px; transform: rotateY(180deg); }
+.hoja__cara img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Cara interior de las tapas (no tiene diseño): crema con un marco suave */
+.hoja__cara--vacia {
+  background: #FBF1EA;
+  box-shadow: inset 0 0 0 14px #FBF1EA, inset 0 0 0 15px rgba(255, 145, 77, .35);
+}
+
+/* Sombra del lomo: las páginas se hunden hacia el centro */
+.hoja__cara::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hoja__cara--frente::after { background: linear-gradient(90deg,  rgba(60, 20, 35, .20) 0%, rgba(60, 20, 35, .06) 3.5%, rgba(60, 20, 35, 0) 9%); }
+.hoja__cara--dorso::after  { background: linear-gradient(270deg, rgba(60, 20, 35, .20) 0%, rgba(60, 20, 35, .06) 3.5%, rgba(60, 20, 35, 0) 9%); }
+.hoja--tapa .hoja__cara--frente::after { background: linear-gradient(100deg, rgba(0,0,0,.10) 0%, rgba(0,0,0,0) 14%); }
+
+/* Sombra que recorre la hoja mientras gira */
+.hoja__sombra {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.hoja__cara--frente .hoja__sombra { background: linear-gradient(90deg, rgba(60, 20, 35, 0) 20%, rgba(60, 20, 35, .28) 100%); }
+.hoja__cara--dorso  .hoja__sombra { background: linear-gradient(270deg, rgba(60, 20, 35, 0) 20%, rgba(60, 20, 35, .28) 100%); }
+.hoja.volteando .hoja__sombra { animation: pliegue var(--dur) ease-in-out; }
+.hoja.volteando .hoja__cara   { box-shadow: 0 12px 34px rgba(60, 20, 35, .22); }
+.hoja.volteando .hoja__cara--vacia { box-shadow: inset 0 0 0 14px #FBF1EA, inset 0 0 0 15px rgba(255, 145, 77, .35), 0 12px 34px rgba(60, 20, 35, .22); }
+@keyframes pliegue {
+  0%   { opacity: 0; }
+  50%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Controles ---------- */
+.controles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+.controles[hidden] { display: none; }
+.control {
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--blanco);
+  color: var(--frambuesa);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(168, 32, 90, .14);
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+}
+.control:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(168, 32, 90, .2); }
+.control:disabled { opacity: .35; cursor: default; transform: none; }
+.control--texto {
+  width: auto;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-family: var(--fuente-acento);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.controles__indicador {
+  min-width: 12em;
+  text-align: center;
+  font-family: var(--fuente-acento);
+  font-weight: 700;
+  font-size: .95rem;
+  color: var(--malva);
+}
+.controles__fila { display: flex; align-items: center; gap: 14px; }
+.controles__fila--cerrar { flex-basis: 100%; justify-content: center; }
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .flotacion, .sombra-piso { animation: none; }
+  .flotacion, .escena, .libro, .hoja, .hoja__cara, .sombra-piso { transition-duration: .01s !important; }
+  .hoja.volteando .hoja__sombra { animation: none; }
+}
+
+/* Con la libreta abierta: más espacio para las páginas y los controles */
+.libreta-abierta .escena { height: calc(var(--alto) * (var(--zoom, 1) + .08)); }
+.libreta-abierta .libreta-ficha__coleccion,
+.libreta-abierta .libreta-ficha__titulo { display: none; }
+
+/* Las páginas que quedan fuera de la pantalla no deben crear scroll lateral */
+.libreta-pagina { overflow-x: clip; }
+
+/* =====================================================================
+   CAMPOS RESALTABLES ("Pertenece a")
+   ===================================================================== */
+.campo {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--ancho) * .03);
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+/* El brillo vive en una capa aparte y solo cambia su opacidad (fluido) */
+.campo::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 3px rgba(217, 86, 140, .8), 0 0 calc(var(--ancho) * .07) calc(var(--ancho) * .012) rgba(217, 86, 140, .45);
+  background: rgba(255, 255, 255, .25);
+  opacity: 0;
+  transition: opacity .3s ease;
+  animation: invitar 5s ease-in-out 1.2s infinite;
+  pointer-events: none;
+}
+.campo--pastilla { border-radius: 999px; }
+.campo:nth-of-type(2)::before { animation-delay: 1.6s; }
+.campo:hover::before,
+.campo:focus-visible::before,
+.campo.activo::before { opacity: 1; animation: none; }
+.campo:focus-visible { outline: none; }
+@keyframes invitar {
+  0%, 72%, 100% { opacity: 0; }
+  84%           { opacity: .55; }
+}
+.campo__etiqueta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(.96);
+  font-family: var(--fuente-acento);
+  font-weight: 700;
+  font-size: max(11px, calc(var(--ancho) * .045));
+  color: var(--rosa-medio);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+.campo:hover .campo__etiqueta,
+.campo:focus-visible .campo__etiqueta,
+.campo.activo .campo__etiqueta { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+/* Botón "Ampliar" sobre la página */
+.pagina__lupa {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .4em .95em;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  color: var(--frambuesa);
+  font-family: var(--fuente-acento);
+  font-weight: 700;
+  font-size: max(12px, calc(var(--ancho) * .04));
+  box-shadow: 0 4px 14px rgba(168, 32, 90, .18);
+  cursor: zoom-in;
+  transition: box-shadow .2s, background .2s;
+}
+.pagina__lupa svg { width: 1.15em; height: 1.15em; }
+.pagina__lupa:hover { background: #fff; box-shadow: 0 6px 20px rgba(168, 32, 90, .28); }
+
+/* =====================================================================
+   LUPA (página ampliada)
+   ===================================================================== */
+.lupa {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0 0 16px;
+  border: 0;
+  background: rgba(251, 244, 239, .97);
+  color: var(--malva);
+  overflow: hidden;
+}
+.lupa[open] {
+  display: flex;
+  flex-direction: column;
+  animation: lupa-entrar .3s ease-out;
+}
+.lupa::backdrop { background: rgba(60, 20, 35, .35); }
+@keyframes lupa-entrar {
+  from { opacity: 0; transform: scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+.lupa__marco {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.lupa__marco.ampliada { cursor: grab; }
+.lupa__marco.ampliada:active { cursor: grabbing; }
+.lupa__imagen {
+  max-width: none;            /* el tamaño lo calcula js/libreta.js */
+  border-radius: 6px;
+  box-shadow: 0 18px 50px rgba(90, 30, 55, .22);
+  transform-origin: center;
+  pointer-events: none;       /* sin will-change: así se ve nítida al ampliar */
+}
+.lupa__barra {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+}
+.lupa__nivel {
+  min-width: 4em;
+  text-align: center;
+  font-family: var(--fuente-acento);
+  font-weight: 700;
+}
+.lupa__pista {
+  margin: 6px 16px 0;
+  text-align: center;
+  font-family: var(--fuente-acento);
+  font-size: .85rem;
+  opacity: .75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campo::before { animation: none; }
+  .lupa[open] { animation: none; }
+}
+
+/* =====================================================================
+   DECORACIÓN DEL FONDO (corazones, lunitas y brillos)
+   Detrás de todo y sin recibir clics. Solo transform y opacity.
+   ===================================================================== */
+.decoracion {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.libreta-barra, .libreta-pagina { position: relative; z-index: 1; }
+
+.deco {
+  position: absolute;
+  width: var(--tam);
+  height: var(--tam);
+  margin: calc(var(--tam) / -2) 0 0 calc(var(--tam) / -2);
+  will-change: transform, opacity;
+}
+.deco svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.deco--corazon svg,
+.deco--brillo svg { fill: currentColor; }
+
+/* Corazones: suben despacio, se mecen y se desvanecen */
+.deco--corazon {
+  opacity: 0;
+  animation: corazon-subir var(--dur) ease-in-out var(--retraso) infinite;
+}
+@keyframes corazon-subir {
+  0%   { opacity: 0;   transform: translate(0, 0) rotate(-8deg) scale(.85); }
+  15%  { opacity: .75; }
+  50%  { transform: translate(10px, -60px) rotate(6deg) scale(1); }
+  85%  { opacity: .6; }
+  100% { opacity: 0;   transform: translate(-6px, -120px) rotate(-4deg) scale(.9); }
+}
+
+/* Lunitas de Grephy Notes: vaivén muy sutil */
+.deco--luna {
+  opacity: .7;
+  animation: luna-flotar var(--dur) ease-in-out var(--retraso) infinite;
+}
+@keyframes luna-flotar {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg); }
+  50%      { transform: translate(8px, -9px) rotate(3deg); }
+}
+
+/* Brillos: titilan */
+.deco--brillo {
+  opacity: 0;
+  animation: brillo-titilar var(--dur) ease-in-out var(--retraso) infinite;
+}
+@keyframes brillo-titilar {
+  0%, 100% { opacity: 0;   transform: scale(.3) rotate(0deg); }
+  45%      { opacity: .9;  transform: scale(1) rotate(25deg); }
+  60%      { opacity: .7;  transform: scale(.9) rotate(35deg); }
+}
+
+/* En pantallas angostas, decoración más pequeña y solo en los bordes */
+@media (max-width: 600px) {
+  .deco { scale: .7; }
+  .deco--luna { opacity: .5; }
+}
+
+/* Con "reducir movimiento": la decoración se queda quieta */
+@media (prefers-reduced-motion: reduce) {
+  .deco { animation: none !important; }
+  .deco--corazon { opacity: .5; }
+  .deco--brillo  { opacity: .6; }
+}
+
+/* ---------- Botones de WhatsApp ---------- */
+.libreta-pedir { margin-top: 14px; }
+.libreta-abierta .libreta-pedir { display: none; }
+.control--whatsapp {
+  display: inline-flex;
+  align-items: center;
+  background: var(--whatsapp-texto);
+  color: #fff;
+  text-decoration: none;
+}
+.control--whatsapp:hover { color: #fff; }
+.controles__fila--cerrar { gap: 12px; flex-wrap: wrap; }
+.libreta-pedir[hidden], .control--whatsapp[hidden] { display: none !important; }
