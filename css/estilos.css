@@ -610,27 +610,31 @@ section[id] { scroll-margin-top: 64px; }   /* que el menú no tape el título */
 /* Los mensajes de aviso y la vista por colección ocupan todo el ancho */
 .galeria > :not(.obra) { grid-column: 1 / -1; }
 
-/* Tarjeta de una obra: la imagen manda, la interfaz se queda discreta */
-.obra {
+/* Tarjeta de una obra: la imagen manda, la interfaz se queda discreta.
+   .obra es la caja; .obra__enlace abre la libreta 3D (o las fotos si no
+   hay 3D) y .obra__fotos es el botón secundario "Ver fotos".           */
+.obra { position: relative; }
+.obra__enlace {
   display: block;
   width: 100%;
   padding: 0;
   border: 0;
   background: none;
   text-align: left;
-  cursor: zoom-in;
+  cursor: pointer;
   font: inherit;
   color: inherit;
-  position: relative;
+  text-decoration: none;
 }
+.obra__enlace--fotos { cursor: zoom-in; }
 .obra .marco-imagen { transition: transform 0.25s ease, box-shadow 0.25s ease; }
 .obra .marco-imagen::before { white-space: pre-line; }
 .obra .marco-imagen.cargada { border: 0; background: var(--blanco); box-shadow: var(--sombra-suave); }
 /* Recuadro igual para todas: la imagen se ajusta sin recortarse */
 .obra .marco-imagen { aspect-ratio: 3 / 4; }
 .obra .marco-imagen img { object-fit: contain; }
-.obra:hover .marco-imagen,
-.obra:focus-visible .marco-imagen { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(168, 32, 90, 0.18); }
+.obra__enlace:hover .marco-imagen,
+.obra__enlace:focus-visible .marco-imagen { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(168, 32, 90, 0.18); }
 .obra__pie { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; padding: 0.6rem 0.2rem 0; }
 .obra__titulo { font-family: var(--fuente-titulos); font-weight: 700; color: var(--frambuesa); font-size: 1.05rem; }
 .obra__coleccion { font-family: var(--fuente-acento); font-size: 0.8rem; color: var(--malva); white-space: nowrap; }
@@ -647,6 +651,26 @@ section[id] { scroll-margin-top: 64px; }   /* que el menú no tape el título */
   padding: 0.2em 0.7em;
   border-radius: 999px;
 }
+/* Botón secundario "Ver fotos" (encima de la imagen, arriba a la derecha) */
+.obra__fotos {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  border: 1.5px solid var(--rosa-suave);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--frambuesa-osc);
+  font-family: var(--fuente-acento);
+  font-weight: 700;
+  font-size: 0.75rem;
+  padding: 0.3em 0.8em;
+  border-radius: 999px;
+  cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(168, 32, 90, 0.12);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.obra__fotos:hover,
+.obra__fotos:focus-visible { background: var(--frambuesa); border-color: var(--frambuesa); color: #fff; }
 
 /* Vista por colección */
 .coleccion + .coleccion { margin-top: 3rem; }
@@ -799,6 +823,11 @@ body.sin-scroll { overflow: hidden; }
   .galeria__filtros { justify-content: center; }
   .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
   .obra__pie { flex-direction: column; gap: 0; }
+  /* Insignias más cortas para que "3D" y "Fotos" quepan en la tarjeta */
+  .obra__largo { display: none; }
+  .obra__3d, .obra__fotos { top: 8px; }
+  .obra__3d { left: 8px; }
+  .obra__fotos { right: 8px; }
 
   .detalle { width: 100%; max-width: 100%; max-height: 100%; height: 100%; margin: 0; border-radius: 0; }
   .detalle__contenido { grid-template-columns: 1fr; max-height: 100%; height: 100%; border-radius: 0; }

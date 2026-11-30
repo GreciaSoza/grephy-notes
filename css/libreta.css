@@ -649,3 +649,23 @@
 .control--whatsapp:hover { color: #fff; }
 .controles__fila--cerrar { gap: 12px; flex-wrap: wrap; }
 .libreta-pedir[hidden], .control--whatsapp[hidden] { display: none !important; }
+
+/* ---------- Ver en fotos (opción secundaria) ---------- */
+.libreta-fotos {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  font-family: var(--fuente-acento);
+  font-weight: 700;
+  font-size: .92rem;
+  color: var(--frambuesa);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.libreta-fotos:hover { color: var(--frambuesa-osc); }
+.libreta-abierta .libreta-fotos { display: none; }
+.control--fotos {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}

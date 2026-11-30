@@ -599,6 +599,13 @@
   lupaMarco.addEventListener("pointerup", soltarLupa);
   lupaMarco.addEventListener("pointercancel", soltarLupa);
 
+  /* ---------- 9b. Ver en fotos ----------
+     Lleva a la galería con la ventana de fotos de este diseño abierta. */
+  ["libreta-fotos", "libreta-fotos-abierta"].forEach(function (idBoton) {
+    var b = document.getElementById(idBoton);
+    if (b) b.href = "index.html#diseno=" + encodeURIComponent(diseno.id);
+  });
+
   /* ---------- 10. Pedir por WhatsApp ---------- */
   // El número viene en pedazos; el enlace real se pone solo al tocar o
   // pasar el cursor por el botón (así no queda escrito en la página).

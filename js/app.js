@@ -138,26 +138,54 @@
   }
 
   /* ---------- Tarjeta de un diseño ---------- */
+  // Con explorar: true, la tarjeta abre directo la libreta 3D y la vista
+  // de fotos queda como opción (botón "Ver fotos"). Sin 3D, abre las fotos.
   function tarjeta(diseno) {
-    var boton = crear("button", "obra");
-    boton.type = "button";
-    boton.setAttribute("aria-label", "Ver " + diseno.titulo);
-    boton.addEventListener("click", function () { abrirDetalle(diseno.id); });
+    var caja = crear("div", "obra");
+    var fotos = diseno.imagenes ? diseno.imagenes.length : 0;
+    var principal;
+
+    if (diseno.explorar) {
+      principal = crear("a", "obra__enlace");
+      principal.href = "libreta.html?diseno=" + encodeURIComponent(diseno.id);
+      principal.setAttribute("aria-label", "Ver " + diseno.titulo + " en 3D");
+    } else {
+      principal = crear("button", "obra__enlace obra__enlace--fotos");
+      principal.type = "button";
+      principal.setAttribute("aria-label", "Ver fotos de " + diseno.titulo);
+      principal.addEventListener("click", function () { abrirDetalle(diseno.id); });
+    }
 
     var marco = marcoConImagen(diseno.imagenes && diseno.imagenes[0], diseno.proporcion);
     marco.setAttribute("data-pendiente", diseno.titulo + "\n(imagen pendiente)");
-    boton.appendChild(marco);
+    principal.appendChild(marco);
 
     var pie = crear("span", "obra__pie");
     pie.appendChild(crear("span", "obra__titulo", diseno.titulo));
     pie.appendChild(crear("span", "obra__coleccion", nombreColeccion(diseno.coleccion)));
-    boton.appendChild(pie);
+    principal.appendChild(pie);
 
-    if (diseno.imagenes && diseno.imagenes.length > 1) {
-      boton.appendChild(crear("span", "obra__cantidad", diseno.imagenes.length + " fotos"));
+    if (diseno.explorar) {
+      // En celular se acorta a "✦ 3D" (el texto largo se oculta por CSS)
+      var insignia = crear("span", "obra__3d", "✦ ");
+      insignia.appendChild(crear("span", "obra__largo", "Ver en "));
+      insignia.appendChild(document.createTextNode("3D"));
+      principal.appendChild(insignia);
     }
-    if (diseno.explorar) boton.appendChild(crear("span", "obra__3d", "✦ Ver en 3D"));
-    return boton;
+    caja.appendChild(principal);
+
+    if (diseno.explorar && fotos) {
+      var verFotos = crear("button", "obra__fotos", "📷 ");
+      verFotos.appendChild(crear("span", "obra__largo", "Ver "));
+      verFotos.appendChild(document.createTextNode("fotos"));
+      verFotos.type = "button";
+      verFotos.setAttribute("aria-label", "Ver las " + fotos + " fotos de " + diseno.titulo);
+      verFotos.addEventListener("click", function () { abrirDetalle(diseno.id); });
+      caja.appendChild(verFotos);
+    } else if (fotos > 1) {
+      principal.appendChild(crear("span", "obra__cantidad", fotos + " fotos"));
+    }
+    return caja;
   }
 
   /* ---------- Filtros por colección ---------- */
